@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>File Encryption &amp; Decryption</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main class="app">
+    <header>
+        <h1>File Encryption &amp; Decryption</h1>
+        <p class="subtitle">Encrypt or decrypt files with a password — running locally on your machine.</p>
+    </header>
+
+    <section class="card">
+        <div class="tabs" role="tablist" aria-label="Mode">
+            <button id="tab-encrypt" class="tab active" type="button" role="tab" aria-selected="true">Encrypt</button>
+            <button id="tab-decrypt" class="tab" type="button" role="tab" aria-selected="false">Decrypt</button>
+        </div>
+
+        <div class="native-panel">
+            <div class="native-head">
+                <span class="badge">Recommended</span>
+                <strong>Process on this PC</strong>
+            </div>
+            <p class="hint">
+                Opens a normal file picker on your computer. Each result is written next to the
+                original, then the original is removed — no downloads. Works in every browser.
+            </p>
+            <div class="choose">
+                <button id="pickFilesBtn" class="btn primary" type="button">Select files…</button>
+                <button id="pickFolderBtn" class="btn secondary" type="button">Select folder…</button>
+            </div>
+            <label id="inplaceConfirmRow" class="check hidden">
+                <input id="inplaceConfirm" type="checkbox">
+                <span>I understand the selected originals will be replaced</span>
+            </label>
+        </div>
+
+        <div class="divider"><span>or upload in the browser</span></div>
+
+        <div id="dropzone" class="dropzone">
+            <p><strong>Drop files here</strong> or choose them below</p>
+            <div class="choose">
+                <label class="btn secondary">Choose files
+                    <input id="fileInput" type="file" multiple hidden>
+                </label>
+            </div>
+            <p class="hint" id="modeHint">Files are encrypted with a password you choose.</p>
+        </div>
+
+        <div id="notice" class="notice hidden" role="status"></div>
+
+        <div id="selection" class="selection hidden">
+            <div class="selection-head">
+                <span id="selectionSummary"></span>
+                <button id="clearBtn" class="link" type="button">Clear list</button>
+            </div>
+            <ul id="fileList"></ul>
+        </div>
+
+        <div class="password-area">
+            <label class="field-label" for="password">Password</label>
+            <div class="pw-row">
+                <input id="password" type="password" autocomplete="new-password"
+                       placeholder="At least 8 characters">
+                <button id="togglePw" class="btn ghost" type="button">Show</button>
+            </div>
+            <div id="confirmArea">
+                <label class="field-label" for="confirm" style="margin-top:12px">Confirm password</label>
+                <input id="confirm" type="password" autocomplete="new-password"
+                       placeholder="Re-enter the password">
+            </div>
+            <p id="pwMessage" class="error" role="alert"></p>
+            <p class="hint" id="pwHint">Use a strong password of at least 8 characters. It is never stored.</p>
+        </div>
+
+        <button id="runBtn" class="btn primary" type="button" disabled>Encrypt files</button>
+
+        <div id="progressArea" class="progress-area hidden">
+            <div class="progress-head">
+                <span id="progressLabel">Preparing…</span>
+                <span id="progressPercent">0%</span>
+            </div>
+            <div class="bar"><div id="barFill" class="bar-fill"></div></div>
+            <pre id="log" class="log" aria-live="polite"></pre>
+            <div id="downloadArea" class="download-area hidden">
+                <button id="downloadBtn" class="btn secondary" type="button">Download files</button>
+                <button id="saveFolderBtn" class="btn primary hidden" type="button">Save to folder…</button>
+                <button id="newRunBtn" class="btn secondary" type="button">Start over</button>
+                <p class="hint" id="saveHint">Each processed file is downloaded individually to your browser's Downloads folder (allow multiple downloads if asked). <strong>Process on this PC</strong> replaces the originals in place instead.</p>
+            </div>
+        </div>
+    </section>
+
+    <p class="footnote">
+        Everything runs on your own machine through a local server on <strong>127.0.0.1</strong>.
+        <strong>Process on this PC</strong> writes each result next to the original and then removes
+        the original, exactly like the desktop app — in any browser. Browser uploads are also
+        available and download each result individually.
+    </p>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
